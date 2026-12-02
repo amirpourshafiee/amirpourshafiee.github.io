@@ -85,6 +85,9 @@ h3 { font: 600 1.0625rem/1.35 var(--body); margin: 0; }
 .gallery .g-main img { object-fit: contain; background: #000000; }
 .feature-video { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: center; }
 .clip video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--frame); }
+.feature-figs { display: grid; gap: 18px; min-width: 0; }
+.feature-figs figure { margin: 0; }
+.clip img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1200 / 630; background: var(--frame); }
 .clip svg { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 900 / 320; background: var(--frame); }
 .gallery figcaption { position: absolute; left: 0; bottom: 0; padding: 4px 8px; background: var(--frame); color: var(--frame-ink); font-size: .6875rem; }
 .thumb { aspect-ratio: 4 / 3; height: auto; margin-bottom: 14px; object-fit: contain; }
@@ -217,13 +220,16 @@ h3 { font: 600 1.0625rem/1.35 var(--body); margin: 0; }
     </article>
     <article class="feature feature-video">
       <div class="feature-text">
-        <span class="mono tag">Open source, in progress</span>
+        <span class="mono tag">Open source</span>
         <h3>VIO Regression Harness</h3>
         <p>A CI gate that catches accuracy regressions in visual-inertial odometry before they ship. It replays EuRoC benchmark sequences through OpenVINS inside a digest-pinned Docker image, then scores the run's ATE and RPE against committed thresholds.</p>
         <p>A nightly workflow runs the full replay against the pinned image; a pull request workflow checks the same thresholds against frozen golden results in seconds, without launching OpenVINS at all. The gate is built and running: the latest nightly run passed all three baseline sequences.</p>
-        <p>I stress-tested the thresholds with 45 injected faults across known failure modes; the gate caught 2 of 5 fault types, and instead of loosening the thresholds to pass the rest, I documented the gap. A VLM judge that scores perception quality with Cohen's kappa is scaffolded but not yet run on real data.</p>
+        <p>I stress-tested the thresholds with 45 injected faults across known failure modes; the gate caught 2 of 5 fault types, and instead of loosening the thresholds to pass the rest, I documented the gap.</p>
+        <p>I then built a vision-language-model (VLM) judge that proposes a cause for a failing window from camera frames alone, and measured it against 213 human-labeled windows with Cohen's kappa (0 is chance, 1 is perfect agreement). On a test split run exactly once, with the prompt and model frozen first, it scored 0.28 overall and 0.62 on injected faults, but no better than chance on natural failures (0.03). A human re-labeling the same windows two weeks later reached 0.75. An independent review recomputed every number. The limits are in the write-up: one human rater, and the judge and the prompt author are both Claude models.</p>
+        <p><a href="https://github.com/amirpourshafiee/vio-regress/blob/main/docs/WRITEUP_part2_judge.md">Read the judge write-up</a></p>
         <p><a href="https://github.com/amirpourshafiee/vio-regress">github.com/amirpourshafiee/vio-regress</a></p>
       </div>
+      <div class="feature-figs">
       <figure class="clip">
         <svg viewBox="0 0 900 320" role="img" aria-label="Diagram: a nightly workflow replays EuRoC sequences through a digest-pinned OpenVINS image, while a pull request workflow checks frozen golden results instead, without running OpenVINS; both feed the same scorer and thresholds gate, which outputs pass or fail." style="color: var(--frame-ink);">
           <defs>
@@ -284,6 +290,11 @@ h3 { font: 600 1.0625rem/1.35 var(--body); margin: 0; }
         </svg>
         <figcaption class="mono"><span>Two paths into one gate: full replay nightly, frozen check on PRs</span></figcaption>
       </figure>
+      <figure class="clip">
+        <img src="assets/vioreg-judge-kappa.png" alt="Bar chart of Cohen's kappa between the judge and human labels: 0.28 and 0.38 on the dev split for two prompts, 0.28 on the test split, 0.62 on injected faults, 0.12 on control windows, 0.03 on natural failures, against a human retest ceiling of 0.75." width="1200" height="630" loading="lazy">
+        <figcaption class="mono"><span>Judge agreement with human labels (kappa), test split run once</span></figcaption>
+      </figure>
+      </div>
     </article>
     <div class="projects">
       <article>

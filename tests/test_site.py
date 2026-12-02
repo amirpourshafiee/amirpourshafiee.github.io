@@ -270,6 +270,18 @@ def test_vio_regression_harness_present():
         assert fact in HTML
 
 
+def test_vio_judge_results_replace_scaffold_claim():
+    # Judge was run on real data (dev/test split, test run once): the card must
+    # report measured results, including the weak natural-failure result, and
+    # must not still say it is unrun. Numbers from vio-regress docs/judge.
+    assert "scaffolded but not yet run" not in HTML
+    for fact in ["213 human-labeled windows", "0.28", "0.62", "0.03", "0.75",
+                 "run exactly once", "one human rater", "assets/vioreg-judge-kappa.png",
+                 "docs/WRITEUP_part2_judge.md"]:
+        assert fact in HTML
+    assert (Path(__file__).parent.parent / "assets" / "vioreg-judge-kappa.png").exists()
+
+
 def test_google_assignment_numbers_match_nov_2026_resume():
     # Team size, milestone count, and defect count updated per the Nov 2026
     # resume (previously 5 milestones / 14 defects with no stated team size).
