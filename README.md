@@ -42,3 +42,13 @@ after changes you want to keep a record of:
 git add -A
 git commit -m "describe the change"
 ```
+
+## Hosted app demos
+
+`demos/<app>/index.html` holds a static, self-contained build of each app,
+served by GitHub Pages at `https://amirpourshafiee.github.io/demos/<app>/`.
+Copy a new build in byte for byte from the app's own repo; do not edit it
+here. `tests/test_site.py` checks that no demo loads code from other sites.
+
+- `demos/lumaframe/`: Lumaframe, from artifact version 1796779525-19cf
+  (sha256 17b294fd6421de5555dcd5b4831d9b5094b674f208d659fcf9f8a821f1f37c10).

@@ -362,6 +362,12 @@ h3 { font: 600 1.0625rem/1.35 var(--body); margin: 0; }
         <h3>claimcheck</h3>
         <p>A tool that checks every claim in an AI answer against its cited source and flags anything unsupported. An LLM splits the answer into one-fact claims; plain code looks up each citation (one pointing at a source that was never provided is flagged without a model call); a second LLM judges each claim against only its cited excerpt and returns a quote, which is discarded if it isn't actually in the excerpt, so the judge can't invent evidence. On a frozen 76-claim held-out test, Claude Haiku 5.5 scored F1 0.89 on the organic (non-planted) claims against 0.74 for a word-overlap baseline, a gain of +0.15 (95% CI 0.00 to +0.31), suggestive but not established on a sample this small. One finding needed no judge at all: the AI-written answers being checked had 13 of 72 organic claims (18%) wrong or unsupported, 5 of them outright contradictions. <a href="https://github.com/amirpourshafiee/claimcheck">github.com/amirpourshafiee/claimcheck</a>.</p>
       </article>
+      <article>
+        <img class="thumb thumb-light" src="assets/lumaframe-editor.jpg" alt="The Lumaframe editor: a purple sale-post design on the canvas, templates on the left, and the design inspector on the right." width="720" height="450" loading="lazy">
+        <span class="mono tag">TypeScript, React, design tools</span>
+        <h3>Lumaframe</h3>
+        <p>A Canva and Figma style design editor that runs entirely in the browser as one self-contained file, with no server or account: templates, frames with auto layout, components with overrides, a pen tool, comments, a text contrast check against WCAG (Web Content Accessibility Guidelines), and export to PNG, JPG, SVG, multi-page PDF and HTML. Covered by 68 unit tests and 12 end-to-end browser tests. Limits: it uses the viewer's system fonts, so a design can look different on another computer; it has only been tested in Chrome; designs are saved only in your own browser. <a href="demos/lumaframe/">Open the live demo</a>.</p>
+      </article>
     </div>
   </section>
 

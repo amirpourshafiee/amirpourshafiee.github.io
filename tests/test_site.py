@@ -339,3 +339,26 @@ def test_snugcad_card_links_to_store_with_terms():
     assert 'href="https://oppivo.gumroad.com/l/snugcad"' in HTML
     for fact in ["30-day money-back guarantee", "Tested only in Chrome", "sold as is", "no support service"]:
         assert fact in HTML
+
+
+def test_lumaframe_demo_card_and_hosted_copy():
+    # Lumaframe is hosted as a static demo under demos/lumaframe, copied
+    # byte for byte from its artifact build (version 1796779525-19cf), and
+    # the card states its limits next to the demo link.
+    root = Path(__file__).parent.parent
+    demo = root / "demos/lumaframe/index.html"
+    assert demo.is_file()
+    built = demo.read_text(encoding="utf-8")
+    assert "<title>Lumaframe</title>" in built
+    assert 'href="demos/lumaframe/"' in HTML
+    for fact in ["Lumaframe", "system fonts", "only been tested in Chrome", "saved only in your own browser", "68 unit tests"]:
+        assert fact in HTML
+
+
+def test_hosted_demos_load_nothing_from_other_sites():
+    # A hosted demo must work on GitHub Pages without fetching scripts,
+    # styles or fonts from any other host.
+    root = Path(__file__).parent.parent
+    for demo in (root / "demos").glob("*/index.html"):
+        text = demo.read_text(encoding="utf-8")
+        assert not re.search(r'<(?:script|link)[^>]+(?:src|href)="https?://', text), demo
