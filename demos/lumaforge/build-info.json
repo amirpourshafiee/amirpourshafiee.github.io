@@ -1,0 +1,40 @@
+{
+  "app": "Lumaforge (working name)",
+  "source": "https://github.com/amirpourshafiee/lumaforge",
+  "branch": "feature-static-demo",
+  "commit": "8fb6091d435f5964b011e188dee70391575fb117",
+  "sourceTreeHadUncommittedChanges": false,
+  "note": "Built with `npm run build:demo`. The LibRaw RAW decoder is replaced by a stub: camera RAW files open through their embedded JPEG preview.",
+  "files": [
+    {
+      "path": "LICENSES.txt",
+      "bytes": 3502,
+      "sha256": "ae6554377d48ee9c1fb7a03ef7aab754ce6076143a0f2c8f1f88ef5180a40cae"
+    },
+    {
+      "path": "assets/demo-raw-stub-kxts-4Mo.js",
+      "bytes": 111,
+      "sha256": "ab12273fd069ea8ce9b154977b59e30207875a8f608b116ee8a1d269887d0d7f"
+    },
+    {
+      "path": "assets/develop.worker-DNt9GR4H.js",
+      "bytes": 15458,
+      "sha256": "714d8eb6ce2545b38b8ae98695c3fb253d764884c5eabc41bc186b2c489b85fc"
+    },
+    {
+      "path": "assets/index-B7Y0YRc0.css",
+      "bytes": 6964,
+      "sha256": "75052e8b9c19551876b4e380cad41c6fea2a32163b6da2567967d2ce7f02b15e"
+    },
+    {
+      "path": "assets/index-Dpj7r68i.js",
+      "bytes": 255462,
+      "sha256": "44b44068802f944d4bd3517306e87168abe1bfcdc862c04bdfc253cd508689be"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1336,
+      "sha256": "dcbb332df058bf49843248d94f1d6a7becbe033ed574ff671154c911783e77e7"
+    }
+  ]
+}
