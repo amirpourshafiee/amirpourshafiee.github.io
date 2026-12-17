@@ -59,6 +59,7 @@ here. `tests/test_site.py` checks that no demo loads code from other sites.
   project site (`/ziggurat-sfm/demo/`, repo `amirpourshafiee/ziggurat-sfm`).
   It loads only when the visitor presses the button, because it is 14 MB.
   `assets/ziggurat-sfm.jpg` is the preview image.
-- The Kiln suite section lists all 15 apps. "Try it here" loads the live app
-  from `https://kilnsuite.com/<app>/` in a frame. Prices and terms in that
-  section must match kilnsuite.com; `tests/test_site.py` checks the list.
+- The Kiln suite section is deliberately small: the 15 app names with icons
+  (`assets/kiln/*.svg`, drawn for this page; the apps' own favicons are
+  inconsistent) and one link to `https://kilnsuite.com/`. No prices, no
+  per-app links, no embedded apps. `tests/test_site.py` checks the list.

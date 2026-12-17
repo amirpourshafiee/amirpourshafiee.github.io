@@ -94,6 +94,9 @@ def test_images_exist_and_have_alt():
     for tag in imgs:
         src = re.search(r'src="([^"]+)"', tag).group(1)
         assert (root / src).is_file(), src
+        if src.startswith("assets/kiln/"):
+            assert 'alt=""' in tag, src  # decorative icons next to their text label
+            continue
         assert re.search(r'alt="[^"]{10,}"', tag), src
 
 
@@ -358,28 +361,23 @@ def test_hosted_demos_load_nothing_from_other_sites():
         assert not re.search(r'<(?:script|link)[^>]+(?:src|href)="https?://', text), demo
 
 
-KILN_APPS = {
-    "snugcad": "$25", "layoutkiln": "$16", "tonekiln": "$16", "splicekiln": "$16", "loopkiln": "$16",
-    "screenkiln": "$16", "memekiln": "Free", "cutkiln": "Free", "ledgerkiln": "$16", "chartkiln": "$25",
-    "sprintkiln": "$16", "slotkiln": "$16", "cellkiln": "Free", "scribekiln": "Free", "drillkiln": "Free",
-}
+KILN_APPS = ["snugcad", "layoutkiln", "tonekiln", "splicekiln", "loopkiln", "screenkiln", "memekiln", "cutkiln",
+             "ledgerkiln", "chartkiln", "sprintkiln", "slotkiln", "cellkiln", "scribekiln", "drillkiln"]
 
 
-def test_kiln_suite_section_lists_all_fifteen_apps_with_live_links():
-    sec = re.search(r'<section id="kiln-suite">(.*?)</section>', HTML, re.S).group(1)
-    for app, price in KILN_APPS.items():
-        card = re.search(r'<article>(?:(?!</article>).)*?data-app="%s".*?</article>' % app, sec, re.S).group(0)
-        assert f'href="https://kilnsuite.com/{app}/"' in card
-        assert price in card
-    assert len(re.findall(r"data-app=", sec)) == 15
-    for fact in ["$42", "2-day free trial", "30-day refund", "not phones or tablets", "Google Chrome"]:
-        assert fact in sec
-    assert 'href="#kiln-suite"' in HTML  # nav link
-
-
-def test_kiln_suite_free_and_paid_counts_match_the_store():
-    assert sum(p == "Free" for p in KILN_APPS.values()) == 5
-    assert sum(p != "Free" for p in KILN_APPS.values()) == 10
+def test_kiln_suite_is_a_compact_icon_list_with_one_link():
+    root = Path(__file__).parent.parent
+    sec = re.search(r'<section id="kiln-suite"[^>]*>(.*?)</section>', HTML, re.S).group(1)
+    assert len(re.findall(r"<li>", sec)) == 15
+    for app in KILN_APPS:
+        assert f'src="assets/kiln/{app}.svg"' in sec
+        assert (root / f"assets/kiln/{app}.svg").is_file()
+    # one link to the suite, no per-app links, no prices, no embedded apps
+    assert re.findall(r'href="([^"]+)"', sec) == ["https://kilnsuite.com/"]
+    assert "$" not in sec and "iframe" not in sec and "<button" not in sec
+    assert "iframe" not in HTML.split('id="kiln-suite"')[1].split("</section>")[0]
+    assert 'href="#kiln-suite"' in HTML  # the SnugCAD card points here
+    assert len(sec) < 2500  # stays small
 
 
 def test_ziggurat_sfm_featured_with_interactive_viewer_and_honest_limits():
