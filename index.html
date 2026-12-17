@@ -106,21 +106,20 @@ h3 { font: 600 1.0625rem/1.35 var(--body); margin: 0; }
 .stage button { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--accent); color: var(--frame); }
 .stage button:hover, .btn:hover { background: var(--accent); color: var(--frame); }
 .stage button:focus-visible, .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.kiln-stage { margin: 0 0 28px; scroll-margin-top: 16px; }
-.kiln-bar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; padding: 8px 0; color: var(--muted); }
-.kiln-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 24px; }
-.kiln-grid article { display: flex; flex-direction: column; }
-.kiln-grid .acts { margin-top: auto; padding-top: 14px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.kiln-grid [aria-pressed="true"] { background: var(--accent); color: var(--frame); }
-.note { color: var(--muted); max-width: 44em; font-size: .9375rem; }
+.kiln-small { padding-block: 24px; }
+.kiln-small h3 { margin: 0 0 4px; }
+.kiln-list { list-style: none; margin: 12px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.kiln-list li { display: inline-flex; align-items: center; gap: 7px; font-size: .9375rem; }
+.kiln-list img { display: block; width: 22px; height: 22px; }
+.note { color: var(--muted); max-width: 44em; font-size: .9375rem; margin: 4px 0; }
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 16px 40px; }
-  .projects, .kiln-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feature, .feature-video { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .role, .earlier li, .skills { grid-template-columns: minmax(0, 1fr); }
-  .projects, .exp-photos, .kiln-grid { grid-template-columns: minmax(0, 1fr); }
+  .projects, .exp-photos { grid-template-columns: minmax(0, 1fr); }
   section { padding-block: 32px; }
 }
 </style>
@@ -130,7 +129,6 @@ h3 { font: 600 1.0625rem/1.35 var(--body); margin: 0; }
     <nav aria-label="Sections">
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
-      <a href="#kiln-suite">Kiln suite</a>
       <a href="#publications">Publications</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -396,106 +394,27 @@ h3 { font: 600 1.0625rem/1.35 var(--body); margin: 0; }
     </div>
   </section>
 
-  <section id="kiln-suite">
-    <h2>Kiln suite</h2>
-    <p class="intro">Fifteen browser apps that share one design language: design, photo, video, music, screen recording, spreadsheets, documents, charts, bookkeeping, scheduling, project tracking, 3D CAD (computer aided design) and interview practice. Pick one to run it right here, or open it on <a href="https://kilnsuite.com/">kilnsuite.com</a>.</p>
-    <div class="kiln-stage" id="kiln-stage" hidden>
-      <div class="kiln-bar mono"><span id="kiln-title"></span><a id="kiln-open" href="https://kilnsuite.com/">Open in a new tab</a></div>
-      <div class="stage" id="kiln-frame"></div>
-    </div>
-    <div class="kiln-grid">
-      <article>
-        <span class="mono tag">$25, 2-day free trial</span>
-        <h3>SnugCAD</h3>
-        <p>Parametric 3D CAD for printable parts and robots</p>
-        <div class="acts"><button type="button" class="btn" data-app="snugcad" data-name="SnugCAD" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/snugcad/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">$16, 2-day free trial</span>
-        <h3>LayoutKiln</h3>
-        <p>Design editor for posts, posters, slides, and mockups</p>
-        <div class="acts"><button type="button" class="btn" data-app="layoutkiln" data-name="LayoutKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/layoutkiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">$16, 2-day free trial</span>
-        <h3>ToneKiln</h3>
-        <p>Photo editor with sliders, presets, and masks</p>
-        <div class="acts"><button type="button" class="btn" data-app="tonekiln" data-name="ToneKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/tonekiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">$16, 2-day free trial</span>
-        <h3>SpliceKiln</h3>
-        <p>Video editor with subtitles, AI dubbing, and transcript editing</p>
-        <div class="acts"><button type="button" class="btn" data-app="splicekiln" data-name="SpliceKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/splicekiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">$16, 2-day free trial</span>
-        <h3>LoopKiln</h3>
-        <p>Music maker with piano roll, step sequencer, and mixer</p>
-        <div class="acts"><button type="button" class="btn" data-app="loopkiln" data-name="LoopKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/loopkiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">$16, 2-day free trial</span>
-        <h3>ScreenKiln</h3>
-        <p>Screen recorder with simple editing and step-by-step guides</p>
-        <div class="acts"><button type="button" class="btn" data-app="screenkiln" data-name="ScreenKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/screenkiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">Free</span>
-        <h3>MemeKiln</h3>
-        <p>Meme maker with layers</p>
-        <div class="acts"><button type="button" class="btn" data-app="memekiln" data-name="MemeKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/memekiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">Free</span>
-        <h3>CutKiln</h3>
-        <p>Background remover for pictures with plain backgrounds</p>
-        <div class="acts"><button type="button" class="btn" data-app="cutkiln" data-name="CutKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/cutkiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">$16, 2-day free trial</span>
-        <h3>LedgerKiln</h3>
-        <p>Double-entry bookkeeping for freelancers and small businesses</p>
-        <div class="acts"><button type="button" class="btn" data-app="ledgerkiln" data-name="LedgerKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/ledgerkiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">$25, 2-day free trial</span>
-        <h3>ChartKiln</h3>
-        <p>Chart and dashboard maker that works from data files</p>
-        <div class="acts"><button type="button" class="btn" data-app="chartkiln" data-name="ChartKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/chartkiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">$16, 2-day free trial</span>
-        <h3>SprintKiln</h3>
-        <p>Project and task tracker with boards, timelines, and sprints</p>
-        <div class="acts"><button type="button" class="btn" data-app="sprintkiln" data-name="SprintKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/sprintkiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">$16, 2-day free trial</span>
-        <h3>SlotKiln</h3>
-        <p>Scheduling with a booking page you host yourself</p>
-        <div class="acts"><button type="button" class="btn" data-app="slotkiln" data-name="SlotKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/slotkiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">Free</span>
-        <h3>CellKiln</h3>
-        <p>Spreadsheet with live formulas</p>
-        <div class="acts"><button type="button" class="btn" data-app="cellkiln" data-name="CellKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/cellkiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">Free</span>
-        <h3>ScribeKiln</h3>
-        <p>Word processor on a paper-sized page</p>
-        <div class="acts"><button type="button" class="btn" data-app="scribekiln" data-name="ScribeKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/scribekiln/">Open in a new tab</a></div>
-      </article>
-      <article>
-        <span class="mono tag">Free</span>
-        <h3>DrillKiln</h3>
-        <p>Python coding interview practice that runs in the browser</p>
-        <div class="acts"><button type="button" class="btn" data-app="drillkiln" data-name="DrillKiln" aria-pressed="false">Try it here</button> <a class="mono" href="https://kilnsuite.com/drillkiln/">Open in a new tab</a></div>
-      </article>
-    </div>
-    <p class="note">Ten apps are paid: $16 each, $25 for SnugCAD and ChartKiln, or $42 for all ten, with a 2-day free trial and a 30-day refund. Five are free: MemeKiln, CutKiln, CellKiln, ScribeKiln and DrillKiln. The apps are built for a keyboard, a mouse and a large screen, not phones or tablets, and run in Google Chrome. Other browsers might not work.</p>
+  <section id="kiln-suite" class="kiln-small">
+    <h3>Also: the Kiln suite</h3>
+    <p class="note">Fifteen browser apps I built, from one design language.</p>
+    <ul class="kiln-list">
+      <li><img src="assets/kiln/snugcad.svg" alt="" width="22" height="22" loading="lazy">SnugCAD</li>
+      <li><img src="assets/kiln/layoutkiln.svg" alt="" width="22" height="22" loading="lazy">LayoutKiln</li>
+      <li><img src="assets/kiln/tonekiln.svg" alt="" width="22" height="22" loading="lazy">ToneKiln</li>
+      <li><img src="assets/kiln/splicekiln.svg" alt="" width="22" height="22" loading="lazy">SpliceKiln</li>
+      <li><img src="assets/kiln/loopkiln.svg" alt="" width="22" height="22" loading="lazy">LoopKiln</li>
+      <li><img src="assets/kiln/screenkiln.svg" alt="" width="22" height="22" loading="lazy">ScreenKiln</li>
+      <li><img src="assets/kiln/memekiln.svg" alt="" width="22" height="22" loading="lazy">MemeKiln</li>
+      <li><img src="assets/kiln/cutkiln.svg" alt="" width="22" height="22" loading="lazy">CutKiln</li>
+      <li><img src="assets/kiln/ledgerkiln.svg" alt="" width="22" height="22" loading="lazy">LedgerKiln</li>
+      <li><img src="assets/kiln/chartkiln.svg" alt="" width="22" height="22" loading="lazy">ChartKiln</li>
+      <li><img src="assets/kiln/sprintkiln.svg" alt="" width="22" height="22" loading="lazy">SprintKiln</li>
+      <li><img src="assets/kiln/slotkiln.svg" alt="" width="22" height="22" loading="lazy">SlotKiln</li>
+      <li><img src="assets/kiln/cellkiln.svg" alt="" width="22" height="22" loading="lazy">CellKiln</li>
+      <li><img src="assets/kiln/scribekiln.svg" alt="" width="22" height="22" loading="lazy">ScribeKiln</li>
+      <li><img src="assets/kiln/drillkiln.svg" alt="" width="22" height="22" loading="lazy">DrillKiln</li>
+    </ul>
+    <p class="note"><a href="https://kilnsuite.com/">See the whole suite at kilnsuite.com</a></p>
   </section>
 
   <section id="publications">
@@ -543,19 +462,5 @@ h3 { font: 600 1.0625rem/1.35 var(--body); margin: 0; }
     f.src = zs.getAttribute('data-src'); f.title = 'Ziggurat SFM interactive viewer'; f.allow = 'fullscreen';
     zs.innerHTML = ''; zs.appendChild(f); f.focus();
   };
-  var box = document.getElementById('kiln-stage'), frame = document.getElementById('kiln-frame');
-  var buttons = document.querySelectorAll('.kiln-grid [data-app]');
-  buttons.forEach(function (b) {
-    b.onclick = function () {
-      var url = 'https://kilnsuite.com/' + b.getAttribute('data-app') + '/';
-      var f = document.createElement('iframe');
-      f.src = url; f.title = b.getAttribute('data-name') + ' running from kilnsuite.com';
-      frame.innerHTML = ''; frame.appendChild(f);
-      document.getElementById('kiln-title').textContent = b.getAttribute('data-name');
-      document.getElementById('kiln-open').href = url;
-      box.hidden = false; box.scrollIntoView({ block: 'start' });
-      buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-    };
-  });
 })();
 </script>
