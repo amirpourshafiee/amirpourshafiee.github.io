@@ -52,3 +52,13 @@ here. `tests/test_site.py` checks that no demo loads code from other sites.
 
 - `demos/lumaframe/`: Lumaframe, from artifact version 1796779525-19cf
   (sha256 17b294fd6421de5555dcd5b4831d9b5094b674f208d659fcf9f8a821f1f37c10).
+
+## Ziggurat SFM and the Kiln suite
+
+- The Ziggurat SFM card embeds the viewer served by its own GitHub Pages
+  project site (`/ziggurat-sfm/demo/`, repo `amirpourshafiee/ziggurat-sfm`).
+  It loads only when the visitor presses the button, because it is 14 MB.
+  `assets/ziggurat-sfm.jpg` is the preview image.
+- The Kiln suite section lists all 15 apps. "Try it here" loads the live app
+  from `https://kilnsuite.com/<app>/` in a frame. Prices and terms in that
+  section must match kilnsuite.com; `tests/test_site.py` checks the list.

@@ -69,7 +69,7 @@ def test_in_page_links_resolve(page):
 
 def test_only_allowed_external_hosts():
     hosts = set(re.findall(r'(?:href|src)="https://([^/"]+)', HTML))
-    assert hosts <= {"fonts.googleapis.com", "fonts.gstatic.com", "www.linkedin.com", "search.proquest.com", "arc.aiaa.org", "www.udacity.com", "www.coursera.org", "trialtrue.itch.io", "github.com", "oppivo.gumroad.com"}
+    assert hosts <= {"fonts.googleapis.com", "fonts.gstatic.com", "www.linkedin.com", "search.proquest.com", "arc.aiaa.org", "www.udacity.com", "www.coursera.org", "trialtrue.itch.io", "github.com", "kilnsuite.com"}
 
 
 @pytest.mark.parametrize(
@@ -333,26 +333,20 @@ def test_snugcad_card_has_video_and_honest_limits():
         assert fact in HTML
 
 
-def test_snugcad_card_links_to_store_with_terms():
-    # The store link sits next to the price and the terms buyers agree to
-    # in the Gumroad listing: guarantee, Chrome only, as is, no support.
-    assert 'href="https://oppivo.gumroad.com/l/snugcad"' in HTML
-    for fact in ["30-day money-back guarantee", "Tested only in Chrome", "sold as is", "no support service"]:
+def test_snugcad_card_matches_current_kiln_terms():
+    # SnugCAD is now sold through the Kiln suite ($25, 2-day trial, 30-day
+    # refund, limited support); the old Gumroad price and terms must be gone.
+    assert "oppivo.gumroad.com" not in HTML and "$19" not in HTML
+    assert 'href="#kiln-suite"' in HTML
+    for fact in ["$25 one-time", "2-day free trial", "30-day refund", "limited support"]:
         assert fact in HTML
 
 
-def test_lumaframe_demo_card_and_hosted_copy():
-    # Lumaframe is hosted as a static demo under demos/lumaframe, copied
-    # byte for byte from its artifact build (version 1796779525-19cf), and
-    # the card states its limits next to the demo link.
-    root = Path(__file__).parent.parent
-    demo = root / "demos/lumaframe/index.html"
-    assert demo.is_file()
-    built = demo.read_text(encoding="utf-8")
-    assert "<title>Lumaframe</title>" in built
-    assert 'href="demos/lumaframe/"' in HTML
-    for fact in ["Lumaframe", "system fonts", "only been tested in Chrome", "saved only in your own browser", "68 unit tests"]:
-        assert fact in HTML
+def test_lumaframe_card_removed_because_layoutkiln_replaces_it():
+    # Lumaframe was renamed LayoutKiln and is listed in the Kiln suite, so the
+    # separate card would show the same app twice.
+    assert "Lumaframe" not in HTML
+    assert "lumaframe" not in HTML.lower()
 
 
 def test_hosted_demos_load_nothing_from_other_sites():
@@ -362,3 +356,43 @@ def test_hosted_demos_load_nothing_from_other_sites():
     for demo in (root / "demos").glob("*/index.html"):
         text = demo.read_text(encoding="utf-8")
         assert not re.search(r'<(?:script|link)[^>]+(?:src|href)="https?://', text), demo
+
+
+KILN_APPS = {
+    "snugcad": "$25", "layoutkiln": "$16", "tonekiln": "$16", "splicekiln": "$16", "loopkiln": "$16",
+    "screenkiln": "$16", "memekiln": "Free", "cutkiln": "Free", "ledgerkiln": "$16", "chartkiln": "$25",
+    "sprintkiln": "$16", "slotkiln": "$16", "cellkiln": "Free", "scribekiln": "Free", "drillkiln": "Free",
+}
+
+
+def test_kiln_suite_section_lists_all_fifteen_apps_with_live_links():
+    sec = re.search(r'<section id="kiln-suite">(.*?)</section>', HTML, re.S).group(1)
+    for app, price in KILN_APPS.items():
+        card = re.search(r'<article>(?:(?!</article>).)*?data-app="%s".*?</article>' % app, sec, re.S).group(0)
+        assert f'href="https://kilnsuite.com/{app}/"' in card
+        assert price in card
+    assert len(re.findall(r"data-app=", sec)) == 15
+    for fact in ["$42", "2-day free trial", "30-day refund", "not phones or tablets", "Google Chrome"]:
+        assert fact in sec
+    assert 'href="#kiln-suite"' in HTML  # nav link
+
+
+def test_kiln_suite_free_and_paid_counts_match_the_store():
+    assert sum(p == "Free" for p in KILN_APPS.values()) == 5
+    assert sum(p != "Free" for p in KILN_APPS.values()) == 10
+
+
+def test_ziggurat_sfm_featured_with_interactive_viewer_and_honest_limits():
+    root = Path(__file__).parent.parent
+    art = re.search(r'<article class="feature feature-video" id="ziggurat-sfm">(.*?)</article>', HTML, re.S).group(1)
+    assert (root / "assets/ziggurat-sfm.jpg").is_file()
+    assert 'data-src="ziggurat-sfm/demo/"' in art and "Load the interactive viewer" in art
+    assert 'href="https://github.com/amirpourshafiee/ziggurat-sfm"' in art
+    for fact in ["structure from motion", "does not beat it", "walls look stretched", "BY-NC-SA 4.0", "MIT licensed"]:
+        assert fact in art
+    # featured: it comes before the first older project in the Projects section
+    assert HTML.index('id="ziggurat-sfm"') < HTML.index("UCSC Autonomous Rover")
+
+
+def test_no_aerosfm_name_left():
+    assert "aerosfm" not in HTML.lower()
