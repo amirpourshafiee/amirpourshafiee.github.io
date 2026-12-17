@@ -342,18 +342,11 @@ def test_snugcad_card_matches_current_kiln_terms():
         assert fact in HTML
 
 
-def test_lumaframe_demo_card_and_hosted_copy():
-    # Lumaframe is hosted as a static demo under demos/lumaframe, copied
-    # byte for byte from its artifact build (version 1796779525-19cf), and
-    # the card states its limits next to the demo link.
-    root = Path(__file__).parent.parent
-    demo = root / "demos/lumaframe/index.html"
-    assert demo.is_file()
-    built = demo.read_text(encoding="utf-8")
-    assert "<title>Lumaframe</title>" in built
-    assert 'href="demos/lumaframe/"' in HTML
-    for fact in ["Lumaframe", "system fonts", "only been tested in Chrome", "saved only in your own browser", "68 unit tests"]:
-        assert fact in HTML
+def test_lumaframe_card_removed_because_layoutkiln_replaces_it():
+    # Lumaframe was renamed LayoutKiln and is listed in the Kiln suite, so the
+    # separate card would show the same app twice.
+    assert "Lumaframe" not in HTML
+    assert "lumaframe" not in HTML.lower()
 
 
 def test_hosted_demos_load_nothing_from_other_sites():
